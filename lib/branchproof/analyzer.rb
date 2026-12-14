@@ -195,17 +195,18 @@ module Branchproof
       end
 
       vectors = @vectors_by_decision[decision_id].filter_map { |vector| valid_vector(vector, decision) }
-      rows = alternatives(decision).map do |alternative|
+      alternative_records = alternatives(decision)
+      observations = vectors.map { |vector| [values_for(vector), provenance(vector)] }
+      rows = alternative_records.map do |alternative|
         index = id(alternative, :index).to_i
-        selected = vectors.select { |vector| value(vector, index) == true }
-        not_selected = vectors.select { |vector| value(vector, index) == false }
-        skipped = vectors.select { |vector| value(vector, index).nil? }
+        buckets = { true => [], false => [], nil => [] }
+        observations.each { |values, evidence| buckets.fetch(values[index]) << evidence }
         {
           alternative_id: id(alternative, :id), index: id(alternative, :index),
           expression: id(alternative, :expression),
-          selected: alternative_evidence_bucket(selected),
-          not_selected: alternative_evidence_bucket(not_selected),
-          skipped: alternative_evidence_bucket(skipped)
+          selected: alternative_evidence_bucket(buckets[true]),
+          not_selected: alternative_evidence_bucket(buckets[false]),
+          skipped: alternative_evidence_bucket(buckets[nil])
         }
       end
       missing = rows.filter_map { |row| row[:alternative_id] unless row[:selected][:observed] }
@@ -213,7 +214,7 @@ module Branchproof
       {
         decision_id: decision_id, kind: id(decision, :kind), effective_masks_by_vector: {},
         condition_results: [],
-        conditions: [], alternatives: alternatives(decision), unsupported: false,
+        conditions: [], alternatives: alternative_records, unsupported: false,
         coverage: { alternative: { status: coverage_status(covered, rows.length), covered_alternatives: covered,
                                    required_alternatives: rows.length, alternatives: rows,
                                    missing_alternatives: missing },
@@ -227,9 +228,8 @@ module Branchproof
                        alternatives: [], missing_alternatives: [] }, mcdc: { status: "unsupported" } }
     end
 
-    def alternative_evidence_bucket(vectors)
-      evidence = vectors.map { |vector| provenance(vector) }
-      { observed: !vectors.empty?, vector_ids: evidence.map { |item| item[:vector_id] }.uniq.sort,
+    def alternative_evidence_bucket(evidence)
+      { observed: !evidence.empty?, vector_ids: evidence.map { |item| item[:vector_id] }.uniq.sort,
         test_ids: evidence.flat_map { |item| item[:test_ids] }.uniq.sort,
         unattributed_count: evidence.sum { |item| item[:unattributed_count] } }
     end

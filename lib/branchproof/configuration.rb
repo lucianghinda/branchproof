@@ -40,9 +40,9 @@ module Branchproof
       def read_payload(path)
         JSON.parse(File.binread(path))
       rescue JSON::ParserError => e
-        raise ArgumentError, "invalid JSON configuration: #{e.message}"
+        raise ArgumentError, "#{path}: invalid JSON configuration: #{e.message}"
       rescue SystemCallError => e
-        raise ArgumentError, "configuration could not be read: #{e.message}"
+        raise ArgumentError, "#{path}: configuration could not be read: #{e.message}"
       end
 
       def validate(payload, path:, root:)
@@ -54,6 +54,8 @@ module Branchproof
 
           result[key.to_sym] = %w[minimum minimum_changed].include?(key) ? value.transform_keys(&:to_s) : value
         end
+      rescue ArgumentError => e
+        raise ArgumentError, "#{path}: #{e.message}"
       end
 
       def validate_shape!(payload)
@@ -62,7 +64,10 @@ module Branchproof
         unknown = payload.keys - FIELDS
         return if unknown.empty? && valid_schema_version?(payload["schema_version"])
 
-        raise ArgumentError, "configuration has unknown fields: #{unknown.join(", ")}" unless unknown.empty?
+        unless unknown.empty?
+          raise ArgumentError, "configuration has unknown fields: #{unknown.join(", ")}; " \
+                               "allowed fields: #{FIELDS.join(", ")}"
+        end
 
         raise ArgumentError, "configuration schema_version must be #{SCHEMA_VERSION}"
       end

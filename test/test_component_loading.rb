@@ -20,6 +20,35 @@ class TestComponentLoading < Minitest::Test
     assert_equal "ok\n", stdout
   end
 
+  def test_help_does_not_load_analysis_or_report_dependencies
+    stdout, stderr, status = run_script(<<~RUBY)
+      require "branchproof"
+      abort "missing CLI views" unless Branchproof::CLI::VIEWS["decision-tables"] == :decision_tables
+      Branchproof::CLI.new(stdout: $stdout, stderr: $stderr).call(["--help"])
+      loaded = $LOADED_FEATURES
+      abort "Prism loaded during help" if loaded.any? { |path| path.include?("/prism") }
+      abort "report loaded during help" if loaded.any? { |path| path.end_with?("/branchproof/report.rb") }
+      abort "source loaded during help" if loaded.any? { |path| path.end_with?("/branchproof/source.rb") }
+    RUBY
+
+    assert status.success?, stderr
+    assert_includes stdout, "Usage:"
+  end
+
+  def test_worker_bootstrap_does_not_load_source_parser_or_report
+    stdout, stderr, status = run_script(<<~RUBY)
+      require "branchproof"
+      Branchproof::Worker
+      loaded = $LOADED_FEATURES
+      abort "Prism loaded during worker bootstrap" if loaded.any? { |path| path.include?("/prism") }
+      abort "source loaded during worker bootstrap" if loaded.any? { |path| path.end_with?("/branchproof/source.rb") }
+      abort "report loaded during worker bootstrap" if loaded.any? { |path| path.end_with?("/branchproof/report.rb") }
+    RUBY
+
+    assert status.success?, stderr
+    assert_equal "", stdout
+  end
+
   def test_report_loads_policy_when_required_as_a_standalone_component
     stdout, stderr, status = run_script(<<~RUBY)
       require "json"

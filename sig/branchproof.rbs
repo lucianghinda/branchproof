@@ -196,7 +196,7 @@ module Branchproof
   end
 
   class Minimizer
-    def initialize: (analysis: record, evidence: record, limits: limits) -> void
+    def initialize: (analysis: record, evidence: record, limits: limits, ?snapshot: bool) -> void
     def call: (objective: Symbol, decision_ids: Array[String]) -> record
   end
 

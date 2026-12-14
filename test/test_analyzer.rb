@@ -83,6 +83,33 @@ class TestAnalyzer < Minitest::Test
     assert_equal({ "valid" => 1 }, result[:effective_masks_by_vector])
   end
 
+  def test_alternative_analysis_buckets_provenance_by_value
+    decision = { id: "d", kind: "case", alternatives: [
+      { id: "a0", index: 0, expression: "first" },
+      { id: "a1", index: 1, expression: "second" },
+      { id: "a2", index: 2, expression: "third" }
+    ] }
+    vectors = [
+      { id: "v2", decision_id: "d", values: [false, false, true], outcome: true,
+        test_ids: %w[test-b test-a test-a], unattributed_count: 2 },
+      { id: "v1", decision_id: "d", values: [false, true, nil], outcome: true,
+        test_ids: ["test-a"], unattributed_count: 1 }
+    ]
+
+    result = Branchproof::Analyzer.new(inventory: { decisions: [decision] }, evidence: { vectors: vectors },
+                                       limits: {}).call[:decisions].first
+
+    assert_equal({ observed: true, vector_ids: %w[v1 v2], test_ids: %w[test-a test-b], unattributed_count: 3 },
+                 result[:coverage][:alternative][:alternatives][0][:not_selected])
+    assert_equal({ observed: true, vector_ids: ["v1"], test_ids: ["test-a"], unattributed_count: 1 },
+                 result[:coverage][:alternative][:alternatives][1][:selected])
+    assert_equal({ observed: true, vector_ids: ["v2"], test_ids: %w[test-a test-b], unattributed_count: 2 },
+                 result[:coverage][:alternative][:alternatives][2][:selected])
+    assert_equal({ observed: true, vector_ids: ["v1"], test_ids: ["test-a"], unattributed_count: 1 },
+                 result[:coverage][:alternative][:alternatives][2][:skipped])
+    assert_empty result[:diagnostics]
+  end
+
   def test_pair_predicate_enforces_all_t4_partitions
     tree = { type: :and, left: atom(0), right: atom(1) }
     inventory = { decisions: [{ id: "d", tree: tree, conditions: [{ id: "c0", index: 0 }, { id: "c1", index: 1 }] }] }

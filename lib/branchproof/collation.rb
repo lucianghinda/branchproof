@@ -412,7 +412,8 @@ module Branchproof
       return [] if reference.fetch(:level) < 2
 
       ids = Array(reference.fetch(:inventory)[:decisions]).map { |decision| decision[:id] }
-      minimizer = Minimizer.new(analysis: analysis, evidence: evidence, limits: reference.fetch(:limits))
+      minimizer = Minimizer.new(analysis: analysis, evidence: evidence, limits: reference.fetch(:limits),
+                                snapshot: true)
       result = ids.filter_map { |id| minimizer.call(objective: :vectors, decision_ids: [id]) }
       result += ids.filter_map { |id| minimizer.call(objective: :tests, decision_ids: [id]) }
       result << minimizer.call(objective: :tests, decision_ids: ids)

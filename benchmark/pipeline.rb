@@ -188,9 +188,9 @@ Dir.mktmpdir("branchproof-pipeline") do |dir|
         def call(...) = BranchproofPipelineBenchmark.measure("analysis") { super }
       end
       module Minimizer
-        def initialize(analysis:, evidence:, limits:)
+        def initialize(**options)
           BranchproofPipelineBenchmark.measure_phase("minimizer_initialization") do
-            super(analysis: analysis, evidence: evidence, limits: limits)
+            super(**options)
           end
         end
 

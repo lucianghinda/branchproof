@@ -15,8 +15,8 @@ require "time"
 module Branchproof
   # Coordinates source inventory, isolated test execution, and report output.
   class CLI
-    VIEWS = Report::VIEWS.to_h { |view| [view.to_s.tr("_", "-"), view] }
-                         .merge("decision_tables" => :decision_tables).freeze
+    VIEWS = ReportSelection::REPORT_VIEWS.to_h { |view| [view.to_s.tr("_", "-"), view] }
+                                         .merge("decision_tables" => :decision_tables).freeze
 
     def initialize(stdout:, stderr:, env: ENV)
       @stdout = stdout
@@ -67,7 +67,7 @@ module Branchproof
         baseline[:analysis] = analysis
         if options[:level] >= 2
           ids = Array(value(inventory, :decisions)).map { |decision| value(decision, :id) }
-          minimizer = Minimizer.new(analysis: analysis, evidence: snapshot, limits: options[:limits])
+          minimizer = Minimizer.new(analysis: analysis, evidence: snapshot, limits: options[:limits], snapshot: true)
           baseline[:minima] = ids.filter_map do |decision_id|
             minimizer.call(objective: :vectors, decision_ids: [decision_id])
           end
