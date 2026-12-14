@@ -1,3 +1,12 @@
+## [0.13.1] - 2026-12-14
+
+### Fixed
+
+- Count value fallbacks ending in an array, hash, or arrow lambda as
+  alternatives. For example, `items || []` now asks which operand supplied
+  the value. Predicate uses remain Boolean. Affected decision IDs and
+  coverage denominators change. Review gates and refresh saved baselines.
+
 ## [0.13.0] - 2026-12-14
 
 ### Added
