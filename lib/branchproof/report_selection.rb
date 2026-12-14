@@ -6,6 +6,8 @@ module Branchproof
   # Validates and applies terminal-only report display filters.
   # rubocop:disable Metrics/ClassLength, Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
   class ReportSelection
+    REPORT_VIEWS = %i[decisions conditions tests decision_tables summary].freeze
+
     attr_reader :focus, :top, :decision_ids
 
     def initialize(focus: nil, top: nil, decision_ids: nil)
