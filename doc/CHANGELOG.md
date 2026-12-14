@@ -1,4 +1,4 @@
-## [Unreleased]
+## [0.13.0] - 2026-12-14
 
 ### Added
 
@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- Preserve Branchproof's coverage hook when Bootsnap enables its compile cache,
+  so instrumented code remains covered with Bootsnap 1.26.0 and 1.26.1.
 - Keep instrumenting Rails apps that use bootsnap 1.26.1 or newer. That version
   installs its own `load_iseq` hook when required, even with `DISABLE_BOOTSNAP`,
   which hid the branchproof hook and left runs `INCOMPLETE`. The loader now
