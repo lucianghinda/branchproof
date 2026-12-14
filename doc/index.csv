@@ -497,6 +497,7 @@ Branchproof::MinitestAdapter.load_framework!,Method,Branchproof/MinitestAdapter.
 Branchproof::MinitestAdapter.active_adapter,Attribute,Branchproof/MinitestAdapter.md#attribute-c-active_adapter
 Branchproof::MinitestAdapter.tests,Attribute,Branchproof/MinitestAdapter.md#attribute-i-tests
 Branchproof::ReportSelection,Class,Branchproof/ReportSelection.md
+Branchproof::ReportSelection.REPORT_VIEWS,Constant,Branchproof/ReportSelection.md#constant-REPORT_VIEWS
 Branchproof::ReportSelection.active?,Method,Branchproof/ReportSelection.md#method-i-active-3F
 Branchproof::ReportSelection.decision_filter_active?,Method,Branchproof/ReportSelection.md#method-i-decision_filter_active-3F
 Branchproof::ReportSelection.filter_decisions,Method,Branchproof/ReportSelection.md#method-i-filter_decisions

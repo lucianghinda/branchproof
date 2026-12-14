@@ -9,6 +9,10 @@ Validates and applies terminal-only report display filters. rubocop:disable
 Metrics/ClassLength, Metrics/AbcSize, Metrics/CyclomaticComplexity,
 Metrics/MethodLength, Metrics/PerceivedComplexity
 
+## Constants
+### `REPORT_VIEWS` <a id="constant-REPORT_VIEWS"></a> <a id="REPORT_VIEWS-constant"></a>
+Not documented.
+
 ## Attributes
 ### `decision_ids` [R] <a id="attribute-i-decision_ids"></a> <a id="decision_ids-instance_method"></a>
 Returns the value of attribute decision_ids.
