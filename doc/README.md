@@ -131,7 +131,13 @@ class AccessTest < Minitest::Test
 end
 ```
 
-Run the tests through Branchproof:
+First check that Branchproof can find the source and test files:
+
+```sh
+bundle exec branchproof doctor lib/access.rb --test test/access_test.rb
+```
+
+Then run the tests through Branchproof:
 
 ```sh
 bundle exec branchproof analyze lib/access.rb \
@@ -166,6 +172,8 @@ Coverage policy: PASSED
 ```
 
 Decision-table coverage also reaches 100%: all three rules have evidence. The command exits successfully.
+
+Run `doctor` to check the selected files, then use a `NOT_PROVEN` result to choose a test and rerun the analysis. The missing values are candidates, so confirm they are possible in your application and assert the intended behavior.
 
 ## Use it in your project
 

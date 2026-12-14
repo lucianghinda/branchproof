@@ -1,11 +1,21 @@
 ## [0.13.1] - 2026-12-14
 
+### Changed
+
+- Defer loading the parser and report code until needed. Reuse coverage
+  evidence when analyzing alternatives and finding minimum test sets.
+- Configuration errors now identify the file. If a key is unknown, the
+  error also lists the supported keys.
+
 ### Fixed
 
 - Count value fallbacks ending in an array, hash, or arrow lambda as
   alternatives. For example, `items || []` now asks which operand supplied
   the value. Predicate uses remain Boolean. Affected decision IDs and
   coverage denominators change. Review gates and refresh saved baselines.
+- Reject non-boolean values for `Branchproof::RakeTask#missing_only=`.
+  Use `false` instead of the string `"false"`, which previously enabled
+  filtering. Setting `nil` still leaves the filter off.
 
 ## [0.13.0] - 2026-12-14
 
