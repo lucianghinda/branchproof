@@ -56,6 +56,8 @@ Not documented.
 - [Branchproof/IterationRuntime.md](doc/Branchproof/IterationRuntime.md)
 - [Branchproof/IterationSyntax.md](doc/Branchproof/IterationSyntax.md)
 - [Branchproof/Limits.md](doc/Branchproof/Limits.md)
+- [Branchproof/Loader/BootsnapPrepend.md](doc/Branchproof/Loader/BootsnapPrepend.md)
+- [Branchproof/Loader/Hook.md](doc/Branchproof/Loader/Hook.md)
 - [Branchproof/Loader.md](doc/Branchproof/Loader.md)
 - [Branchproof/Minimizer.md](doc/Branchproof/Minimizer.md)
 - [Branchproof/MinitestAdapter.md](doc/Branchproof/MinitestAdapter.md)
