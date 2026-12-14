@@ -382,6 +382,45 @@ class TestFlowBehavior < Minitest::Test
     assert_equal([[true, false], [false, true]], values.sort_by { |pair| pair.index(true) })
   end
 
+  def test_literal_fallbacks_preserve_values_and_record_both_choices
+    source = <<~APP
+      def self.exercise(value)
+        events = []
+        array = value || [events << :array]
+        hash = value || { key: (events << :hash) }
+        callable = value || -> { events << :lambda }
+        [array, hash, callable.equal?(value) ? :supplied : callable.call, events]
+      end
+    APP
+    inventory, evidence = compare(source, [nil, :present])
+    fallbacks = inventory[:decisions].select { |entry| entry[:context] == "fallback" }
+    assert_equal 3, fallbacks.length
+
+    analysis = Branchproof::Analyzer.new(inventory: inventory, evidence: evidence,
+                                         limits: Branchproof::Limits.default).call
+    fallbacks.each do |fallback|
+      row = analysis[:decisions].find { |entry| entry[:decision_id] == fallback[:id] }
+      assert_equal 2, row.dig(:coverage, :alternative, :covered_alternatives)
+      assert_equal "not_applicable", row.dig(:coverage, :mcdc, :status)
+    end
+  end
+
+  def test_raising_during_array_construction_aborts_the_fallback
+    source = <<~APP
+      def self.exercise(value)
+        value || [raise("stop")]
+      rescue RuntimeError => e
+        e.message
+      end
+    APP
+    inventory, evidence = compare(source, [:present, nil])
+    fallback = inventory[:decisions].find { |entry| entry[:context] == "fallback" }
+    refute_nil fallback
+    vectors = evidence[:vectors].select { |vector| vector[:decision_id] == fallback[:id] }
+    assert_equal([[true, false]], vectors.map { |vector| vector[:values] })
+    assert_equal 1, evidence.dig(:abort_counts, fallback[:id])
+  end
+
   def test_heredoc_fallbacks_and_enclosing_iteration_produce_coverage_rows
     source = <<~'APP'
       def self.exercise(talks)
