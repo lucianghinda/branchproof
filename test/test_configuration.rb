@@ -100,7 +100,12 @@ class TestConfiguration < Minitest::Test
         error = assert_raises(ArgumentError) do
           Branchproof::Configuration.load(path: path, root: root, explicit: true)
         end
+        assert_includes error.message, path
         refute_empty error.message
+        if payload.key?(:unknown)
+          assert_includes error.message, "unknown"
+          assert_includes error.message, "allowed fields: #{Branchproof::Configuration::FIELDS.join(", ")}"
+        end
       end
     end
   end
@@ -113,6 +118,7 @@ class TestConfiguration < Minitest::Test
       error = assert_raises(ArgumentError) do
         Branchproof::Configuration.load(path: path, root: root)
       end
+      assert_includes error.message, path
       assert_includes error.message, "invalid JSON configuration"
     end
   end

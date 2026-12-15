@@ -4,6 +4,8 @@ require "test_helper"
 require "tmpdir"
 
 class TestFallbackSource < Minitest::Test
+  TRUTHY_DEFAULTS = ["[]", "[build]", "{}", "{ item: build }", "-> {}", "->(value) { value }"].freeze
+
   def test_value_chain_ending_in_string_literal_is_a_multiway_fallback
     decisions = inventory(<<~RUBY)
       def label(name, entry, id)
@@ -26,6 +28,15 @@ class TestFallbackSource < Minitest::Test
     assert_equal(["title", "\"\""], fallback[:alternatives].map { |alternative| alternative[:expression] })
   end
 
+  def test_array_hash_and_lambda_literals_end_fallback_chains
+    TRUTHY_DEFAULTS.each do |literal|
+      fallback = inventory("value || #{literal}\n").find { |decision| decision[:context] == "fallback" }
+
+      refute_nil fallback, literal
+      assert_equal(["value", literal], fallback[:alternatives].map { |alternative| alternative[:expression] })
+    end
+  end
+
   def test_fallback_chain_replaces_the_short_circuit_decision
     contexts = inventory("value = name || other || :none\n").map { |decision| decision[:context] }
 
@@ -44,8 +55,25 @@ class TestFallbackSource < Minitest::Test
     assert_equal ["if"], contexts
   end
 
+  def test_literal_fallback_predicates_keep_boolean_truth_constraints
+    TRUTHY_DEFAULTS.each do |literal|
+      decision = inventory("if items || #{literal}\n  run\nend\n").find { |item| item[:context] == "if" }
+
+      assert_equal([nil, true], decision[:conditions].map { |condition| condition[:literal_truth] }, literal)
+      table = Branchproof::DecisionTable.build(decision: decision, vectors: [], limits: Branchproof::Limits.default)
+      assert_equal 1, table[:impossible_rules], literal
+    end
+  end
+
+  def test_nested_assignment_in_fallback_predicate_stays_boolean
+    contexts = inventory("if (value = items || [])\n  run\nend\n").map { |decision| decision[:context] }
+
+    assert_equal %w[if fallback], contexts
+  end
+
   def test_chains_without_a_non_boolean_truthy_literal_stay_short_circuit
-    ["name || other\n", "name || false\n", "name || true\n", "name || nil\n"].each do |source|
+    ["name || other\n", "name || false\n", "name || true\n", "name || nil\n",
+     "name || Array.new\n", "name || lambda {}\n"].each do |source|
       contexts = inventory(source).map { |decision| decision[:context] }
 
       assert_equal ["short_circuit"], contexts, source

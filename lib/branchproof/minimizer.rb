@@ -6,10 +6,16 @@ require "set"
 module Branchproof
   # Computes minimum vector or test covers for proven obligations.
   class Minimizer
-    def initialize(analysis:, evidence:, limits:)
+    # Use snapshot mode only when the caller has finished collecting evidence.
+    # Live inputs can change between calls and must be read again.
+    def initialize(analysis:, evidence:, limits:, snapshot: false)
       @analysis = analysis || {}
       @evidence = evidence || {}
       @limits = limits || {}
+      return unless snapshot
+
+      @decisions_by_id = records(@analysis, :decisions).group_by { id(_1, :decision_id).to_s }
+      @vectors_by_decision = records(@evidence, :vectors).group_by { id(_1, :decision_id).to_s }
     end
 
     def call(objective:, decision_ids:)
@@ -57,7 +63,7 @@ module Branchproof
     private
 
     def target_obligations(scope)
-      records(@analysis, :decisions).select { scope.include?(id(_1, :decision_id).to_s) }.flat_map do |decision|
+      scoped_records(:decisions, scope).flat_map do |decision|
         records(decision, :condition_results).filter_map do |condition|
           next unless id(condition, :status).to_s == "PROVEN"
 
@@ -70,13 +76,11 @@ module Branchproof
     end
 
     def vector_candidates(scope)
-      selected_decisions = records(@analysis, :decisions).select do |decision|
-        scope.include?(id(decision, :decision_id).to_s)
-      end
+      selected_decisions = scoped_records(:decisions, scope)
       masks = selected_decisions.to_h do |decision|
         [id(decision, :decision_id).to_s, id(decision, :effective_masks_by_vector) || {}]
       end
-      records(@evidence, :vectors).each_with_object({}) do |vector, result|
+      scoped_records(:vectors, scope).each_with_object({}) do |vector, result|
         decision_id = id(vector, :decision_id).to_s
         next unless masks.key?(decision_id)
 
@@ -96,7 +100,7 @@ module Branchproof
     def test_candidates(scope)
       vectors = vector_candidates(scope)
       result = Hash.new { |hash, key| hash[key] = Set.new }
-      records(@evidence, :vectors).each do |vector|
+      scoped_records(:vectors, scope).each do |vector|
         test_ids = records(vector, :test_ids)
         next if test_ids.empty?
 
@@ -156,10 +160,13 @@ module Branchproof
         chosen_set << id
         covered |= candidates[id]
       end
+      counts = coverage_counts(candidates.slice(*chosen))
       chosen.sort.reverse_each do |candidate|
-        trial = chosen - [candidate]
-        trial_covered = trial.reduce(Set.new) { |set, item| set | candidates[item] }
-        chosen = trial if trial_covered >= target
+        signs = candidates[candidate]
+        next unless signs.all? { counts[_1] > 1 }
+
+        signs.each { counts[_1] -= 1 }
+        chosen.delete(candidate)
       end
       chosen.sort
     end
@@ -196,6 +203,14 @@ module Branchproof
     def integer_limit(key, default)
       value = id(@limits, key)
       value&.to_i&.positive? ? value.to_i : default
+    end
+
+    def scoped_records(kind, scope)
+      index = kind == :decisions ? @decisions_by_id : @vectors_by_decision
+      return index.fetch(scope.first, []) if index && scope.length == 1
+
+      source = records(kind == :decisions ? @analysis : @evidence, kind)
+      kind == :vectors ? source : source.select { scope.include?(id(_1, :decision_id).to_s) }
     end
 
     def value(vector, index) = (vector[:values] || vector["values"])[index]

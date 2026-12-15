@@ -1,5 +1,31 @@
 ## [Unreleased]
 
+### Fixed
+
+- Show the exception and first project frame when a worker fails to start.
+  JSON diagnostics retain bounded stdout and stderr tails for debugging.
+
+## [0.13.1] - 2026-12-14
+
+### Changed
+
+- Defer loading the parser and report code until needed. Reuse coverage
+  evidence when analyzing alternatives and finding minimum test sets.
+- Configuration errors now identify the file. If a key is unknown, the
+  error also lists the supported keys.
+
+### Fixed
+
+- Count value fallbacks ending in an array, hash, or arrow lambda as
+  alternatives. For example, `items || []` now asks which operand supplied
+  the value. Predicate uses remain Boolean. Affected decision IDs and
+  coverage denominators change. Review gates and refresh saved baselines.
+- Reject non-boolean values for `Branchproof::RakeTask#missing_only=`.
+  Use `false` instead of the string `"false"`, which previously enabled
+  filtering. Setting `nil` still leaves the filter off.
+
+## [0.13.0] - 2026-12-14
+
 ### Added
 
 - Add repeatable `--include` / `-I` paths and an `include` configuration option
@@ -8,12 +34,16 @@
 
 ### Fixed
 
+- Preserve Branchproof's coverage hook when Bootsnap enables its compile cache,
+  so instrumented code remains covered with Bootsnap 1.26.0 and 1.26.1.
+- Keep instrumenting Rails apps that use bootsnap 1.26.1 or newer. That version
+  installs its own `load_iseq` hook when required, even with `DISABLE_BOOTSNAP`,
+  which hid the branchproof hook and left runs `INCOMPLETE`. The loader now
+  prepends its hook above older hooks and passes unselected files on to them.
 - Instrument fallback decisions inside interpolated heredocs without losing
   callback-entry coverage for the enclosing iteration. Unsupported heredoc
   predicates now identify their source location and heredoc opener in
   diagnostics.
-- Keep worker startup diagnostics concise when warnings precede an exception,
-  while retaining bounded stdout and stderr tails in JSON details.
 
 ## [0.12.1] - 2026-10-06
 

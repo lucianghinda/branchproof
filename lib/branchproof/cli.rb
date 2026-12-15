@@ -15,8 +15,8 @@ require "time"
 module Branchproof
   # Coordinates source inventory, isolated test execution, and report output.
   class CLI
-    VIEWS = Report::VIEWS.to_h { |view| [view.to_s.tr("_", "-"), view] }
-                         .merge("decision_tables" => :decision_tables).freeze
+    VIEWS = ReportSelection::REPORT_VIEWS.to_h { |view| [view.to_s.tr("_", "-"), view] }
+                                         .merge("decision_tables" => :decision_tables).freeze
 
     def initialize(stdout:, stderr:, env: ENV)
       @stdout = stdout
@@ -67,7 +67,7 @@ module Branchproof
         baseline[:analysis] = analysis
         if options[:level] >= 2
           ids = Array(value(inventory, :decisions)).map { |decision| value(decision, :id) }
-          minimizer = Minimizer.new(analysis: analysis, evidence: snapshot, limits: options[:limits])
+          minimizer = Minimizer.new(analysis: analysis, evidence: snapshot, limits: options[:limits], snapshot: true)
           baseline[:minima] = ids.filter_map do |decision_id|
             minimizer.call(objective: :vectors, decision_ids: [decision_id])
           end
@@ -696,16 +696,8 @@ module Branchproof
     def worker_failure_summary(stdout, stderr, root, status)
       output_lines = [stderr, stdout].flat_map { |output| output.to_s.scrub.lines.map(&:strip) }
       lines = output_lines.reject(&:empty?).grep_v(/\A.+:\d+(?::\d+)?:\s*warning:/)
-      exception = lines.filter_map { |line| worker_exception(line) }.first
-      frame = lines.filter_map do |line|
-        match = line.match(/\A(?:from\s+)?(.+?):(\d+):in .+\z/)
-        next unless match
-
-        path = File.expand_path(match[1], root)
-        next unless path.start_with?("#{File.expand_path(root)}/")
-
-        "#{Pathname.new(path).relative_path_from(Pathname.new(File.expand_path(root)))}:#{match[2]}"
-      end.first
+      exception = lines.lazy.filter_map { |line| worker_exception(line) }.first
+      frame = worker_application_frame(lines, root)
 
       message = if exception
                   "#{exception.fetch(:class)}: #{exception.fetch(:message)}"
@@ -719,6 +711,19 @@ module Branchproof
       message = truncate_worker_message(message, 400)
       frame = truncate_worker_message(frame, 240) if frame
       frame ? "#{message}\n  at #{frame}" : message
+    end
+
+    def worker_application_frame(lines, root)
+      prefix = File.join(File.expand_path(root), "")
+      lines.each do |line|
+        match = line.match(/\A(?:from\s+)?(.+?):(\d+):in .+\z/)
+        next unless match
+        next if match[1].include?("\0")
+
+        path = File.absolute_path(match[1], root)
+        return "#{path.delete_prefix(prefix)}:#{match[2]}" if path.start_with?(prefix)
+      end
+      nil
     end
 
     def worker_exception(line)

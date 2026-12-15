@@ -29,7 +29,8 @@ module Branchproof
     ALWAYS_TRUTHY_LITERALS = [
       Prism::TrueNode, Prism::StringNode, Prism::InterpolatedStringNode,
       Prism::SymbolNode, Prism::InterpolatedSymbolNode, Prism::IntegerNode,
-      Prism::FloatNode, Prism::RationalNode, Prism::ImaginaryNode
+      Prism::FloatNode, Prism::RationalNode, Prism::ImaginaryNode,
+      Prism::ArrayNode, Prism::HashNode, Prism::LambdaNode
     ].freeze
     private_constant :ALWAYS_TRUTHY_LITERALS
 

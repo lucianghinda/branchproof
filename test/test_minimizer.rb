@@ -38,6 +38,32 @@ class TestMinimizer < Minitest::Test
                                   necessary: ["t1"], interchangeable: [], additional: [])
   end
 
+  def test_snapshot_index_matches_live_minimization_across_decision_scopes
+    result, evidence = analysis
+    result[:decisions] << result[:decisions].first.merge(
+      decision_id: "e",
+      effective_masks_by_vector: result[:decisions].first[:effective_masks_by_vector].to_h do |id, mask|
+        ["e-#{id}", mask]
+      end
+    )
+    second = evidence[:vectors].map do |vector|
+      vector.merge(id: "e-#{vector[:id]}", decision_id: "e", test_ids: ["t2"])
+    end
+    evidence[:vectors] = second + evidence[:vectors]
+
+    live = Branchproof::Minimizer.new(analysis: result, evidence: evidence, limits: {})
+    indexed = Branchproof::Minimizer.new(analysis: result, evidence: evidence, limits: {}, snapshot: true)
+    %w[d e].each do |decision_id|
+      %i[vectors tests].each do |objective|
+        assert_equal live.call(objective: objective, decision_ids: [decision_id]),
+                     indexed.call(objective: objective, decision_ids: [decision_id])
+      end
+    end
+    combined = indexed.call(objective: :tests, decision_ids: %w[d e])
+    assert_equal live.call(objective: :tests, decision_ids: %w[d e]), combined
+    assert_equal %w[t2 t1], combined[:necessary_ids]
+  end
+
   def test_vector_result_matches_independent_bruteforce_set_cover
     result, evidence = analysis
     candidates = {
@@ -178,6 +204,23 @@ class TestMinimizer < Minitest::Test
     minimizer.stub(:vector_candidates, candidates) do
       output = minimizer.call(objective: :vectors, decision_ids: ["d"])
       assert_equal ["c"], output[:selected_ids]
+    end
+  end
+
+  def test_greedy_pruning_drops_the_first_pick_when_later_picks_cover_it
+    result = { decisions: [{ decision_id: "d", conditions: (0..3).map { |i| { id: "c#{i}", index: i } },
+                             condition_results: (0..3).map { |i| { condition_id: "c#{i}", status: "PROVEN" } } }] }
+    candidates = {
+      "a" => Set[["d", 0, true], ["d", 0, false], ["d", 1, true], ["d", 3, true]],
+      "b" => Set[["d", 2, true], ["d", 2, false], ["d", 1, false], ["d", 3, false]],
+      "z" => Set[["d", 0, true], ["d", 0, false], ["d", 1, true], ["d", 1, false],
+                 ["d", 2, true], ["d", 2, false]]
+    }
+    minimizer = Branchproof::Minimizer.new(analysis: result, evidence: { vectors: [] }, limits: { exact_candidates: 1 })
+    minimizer.stub(:vector_candidates, candidates) do
+      output = minimizer.call(objective: :vectors, decision_ids: ["d"])
+      assert_equal %w[a b], output[:selected_ids]
+      assert_equal "BEST_FOUND", output[:status]
     end
   end
 

@@ -9,6 +9,10 @@ Branchproof::Limits.KEYS,Constant,Branchproof/Limits.md#constant-KEYS
 Branchproof::Limits.DEFAULTS,Constant,Branchproof/Limits.md#constant-DEFAULTS
 Branchproof::Limits.default,Method,Branchproof/Limits.md#method-c-default
 Branchproof::Limits.normalize,Method,Branchproof/Limits.md#method-c-normalize
+Branchproof::Loader::Hook,Module,Branchproof/Loader/Hook.md
+Branchproof::Loader::Hook.load_iseq,Method,Branchproof/Loader/Hook.md#method-i-load_iseq
+Branchproof::Loader::BootsnapPrepend,Module,Branchproof/Loader/BootsnapPrepend.md
+Branchproof::Loader::BootsnapPrepend.prepend,Method,Branchproof/Loader/BootsnapPrepend.md#method-i-prepend
 Branchproof::Worker,Module,Branchproof/Worker.md
 Branchproof::Worker.adapter_for,Method,Branchproof/Worker.md#method-c-adapter_for
 Branchproof::Worker.boot_project,Method,Branchproof/Worker.md#method-c-boot_project
@@ -247,6 +251,7 @@ Branchproof::Doctor::TerminalRenderer.initialize,Method,Branchproof/Doctor/Termi
 Branchproof::Doctor::TerminalRenderer.render,Method,Branchproof/Doctor/TerminalRenderer.md#method-i-render
 Branchproof::Loader,Class,Branchproof/Loader.md
 Branchproof::Loader.diagnostics,Method,Branchproof/Loader.md#method-i-diagnostics
+Branchproof::Loader.hook_before_bootsnap,Method,Branchproof/Loader.md#method-i-hook_before_bootsnap
 Branchproof::Loader.initialize,Method,Branchproof/Loader.md#method-i-initialize
 Branchproof::Loader.install,Method,Branchproof/Loader.md#method-i-install
 Branchproof::Loader.load_iseq,Method,Branchproof/Loader.md#method-i-load_iseq
@@ -492,6 +497,7 @@ Branchproof::MinitestAdapter.load_framework!,Method,Branchproof/MinitestAdapter.
 Branchproof::MinitestAdapter.active_adapter,Attribute,Branchproof/MinitestAdapter.md#attribute-c-active_adapter
 Branchproof::MinitestAdapter.tests,Attribute,Branchproof/MinitestAdapter.md#attribute-i-tests
 Branchproof::ReportSelection,Class,Branchproof/ReportSelection.md
+Branchproof::ReportSelection.REPORT_VIEWS,Constant,Branchproof/ReportSelection.md#constant-REPORT_VIEWS
 Branchproof::ReportSelection.active?,Method,Branchproof/ReportSelection.md#method-i-active-3F
 Branchproof::ReportSelection.decision_filter_active?,Method,Branchproof/ReportSelection.md#method-i-decision_filter_active-3F
 Branchproof::ReportSelection.filter_decisions,Method,Branchproof/ReportSelection.md#method-i-filter_decisions

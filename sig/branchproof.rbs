@@ -68,6 +68,10 @@ module Branchproof
   end
 
   class Loader
+    module Hook
+      def load_iseq: (String path) -> untyped
+    end
+
     STATUS_KEYS: Array[Symbol]
     def initialize: (inventory: record, instrumenter: Instrumenter) -> void
     def install: () -> record
@@ -192,7 +196,7 @@ module Branchproof
   end
 
   class Minimizer
-    def initialize: (analysis: record, evidence: record, limits: limits) -> void
+    def initialize: (analysis: record, evidence: record, limits: limits, ?snapshot: bool) -> void
     def call: (objective: Symbol, decision_ids: Array[String]) -> record
   end
 
