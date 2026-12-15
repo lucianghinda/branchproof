@@ -106,6 +106,10 @@ module Branchproof
     OPTIONS.each do |option|
       # Each writer records that the Rakefile set the option, so #argv passes its flag.
       define_method(:"#{option}=") do |value|
+        if option == :missing_only && !value.nil? && ![true, false].include?(value)
+          raise ArgumentError, "missing_only must be true, false, or nil"
+        end
+
         @explicit[option] = true
         instance_variable_set(:"@#{option}", value)
       end

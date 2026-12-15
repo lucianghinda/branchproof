@@ -126,6 +126,20 @@ class RakeTaskTest < Minitest::Test
     assert_equal ["analyze"], task.argv
   end
 
+  def test_missing_only_rejects_non_boolean_values
+    error = assert_raises(ArgumentError) do
+      define_task { |t| t.missing_only = "false" }
+    end
+
+    assert_equal "missing_only must be true, false, or nil", error.message
+  end
+
+  def test_missing_only_nil_passes_no_flag
+    task = define_task { |t| t.missing_only = nil }
+
+    assert_equal ["analyze"], task.argv
+  end
+
   def test_minimum_becomes_repeated_minimum_flags
     task = define_task { |t| t.minimum = ["mcdc=100", "decision=90"] }
 

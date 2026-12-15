@@ -19,7 +19,7 @@ module Branchproof
     CHANGED_POLICY_SCHEMA_VERSION = "1.6"
     COLLATION_SCHEMA_VERSION = "1.7"
     CRITERION_VERSION = "masking_occurrence_v1"
-    VIEWS = %i[decisions conditions tests decision_tables summary].freeze
+    VIEWS = ReportSelection::REPORT_VIEWS
     FORMATS = %i[terminal json github html].freeze
     DECISION_TABLE_LABELS = { "true" => "T", "false" => "F", "dont_care" => "-" }.freeze
     DECISION_TABLE_STATUS_LABELS = { "covered" => "COVERED", "missing" => "MISSING",

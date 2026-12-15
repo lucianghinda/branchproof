@@ -3,12 +3,12 @@
 require_relative "branchproof/version"
 require_relative "branchproof/records"
 require_relative "branchproof/limits"
-require_relative "branchproof/source"
-require_relative "branchproof/project"
 
 # Public namespace for source inventory and one-run MC/DC reporting.
 module Branchproof
   class Error < StandardError; end
+  autoload :Source, "branchproof/source"
+  autoload :Project, "branchproof/project"
   autoload :Configuration, "branchproof/configuration"
   autoload :CoveragePolicy, "branchproof/coverage_policy"
   autoload :CoverageSummary, "branchproof/coverage_summary"

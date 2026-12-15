@@ -10,6 +10,11 @@ chains such as `name || "untitled"` receive alternative coverage.
 The gem and primary command are named `branchproof`. The `mcdc` command and
 `MCDC` namespace remain compatibility aliases with the same behavior.
 
+The [Branchproof skill](https://github.com/lucianghinda/branchproof-skills)
+helps Codex, Claude Code, and OpenCode find a coverage gap, write a test,
+and rerun the analysis. Check the skill’s README for supported gem versions
+and installation instructions.
+
 ## Installation
 
 ```sh
@@ -1116,6 +1121,22 @@ from arbitrary predicates are counted. Guard decision IDs differ from the old
 whole-expression `short_circuit` IDs; regenerate saved baselines and dispositions
 that reference those IDs when adopting this behavior.
 
+For `items || []`, test once with a supplied value and once with `nil` or
+`false`. Each operand supplies the result in one test. Ruby skips the array
+when `items` is truthy. An empty array is itself truthy, so no test needs to
+make it false.
+
+Branchproof recognizes simple value chains ending in a string, symbol,
+number, array, hash, or arrow lambda. In `provided || lookup || {}`, any
+of the three operands can supply the result. If constructing a fallback
+raises, that execution records no completed selection. Calls such as
+`Array.new` and `lambda { ... }` have unknown truthiness. A predicate such
+as `if cached || available?` keeps its Boolean coverage obligations.
+
+When upgrading, check thresholds and regenerate baselines for reclassified
+chains. Their context changes from `short_circuit` to `fallback`, which
+changes their IDs. Nested lookups can also appear as separate decisions.
+
 Value decisions remain enabled by default. For each decision, evidence caches
 the most recent successful completed trace, keyed by its observations, outcome,
 test, and phase. Consecutive equivalent executions increment vector and phase
@@ -1127,6 +1148,7 @@ Other constructs use alternative coverage, separate from MC/DC:
 
 | Construct | Kind | Context | Required alternatives |
 | --- | --- | --- | --- |
+| Value fallback such as `items \|\| []` | `implicit` (two operands) or `multiway` | `fallback` | Each operand supplying the result |
 | `case subject` | `multiway` | `case` | Each `when` candidate and `else` (or implicit no-match path) |
 | `case/in` | `pattern` | `case_in` | Each pattern clause and explicit `else`, if present |
 | `receiver&.method` | `implicit` | `safe_navigation` | Receiver nil / non-nil |

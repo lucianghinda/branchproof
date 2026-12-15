@@ -11,6 +11,9 @@ Owns the process-local CRuby compilation hook when the VM exposes it.
 ### `diagnostics()` <a id="method-i-diagnostics"></a> <a id="diagnostics-instance_method"></a>
 Not documented.
 
+### `hook_before_bootsnap()` <a id="method-i-hook_before_bootsnap"></a> <a id="hook_before_bootsnap-instance_method"></a>
+Not documented.
+
 ### `initialize(inventory:, instrumenter:)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
 - **@return** [Loader] a new instance of Loader
 
