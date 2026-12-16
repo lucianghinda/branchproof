@@ -28,6 +28,12 @@ module Branchproof
       argv = Array(argv)
       return help if [["--help"], ["help"], ["analyze", "--help"], ["collate", "--help"]].include?(argv)
       return doctor_command(argv.drop(1)) if argv.first == "doctor"
+
+      if Workflow::COMMANDS.include?(argv.first)
+        return help if argv.drop(1) == ["--help"]
+
+        return Workflow.new(@stdout).call(argv) { |args| check_snapshot(args) }
+      end
       return collate_command(argv.drop(1)) if argv.first == "collate"
       return offline(argv) if %w[report compare].include?(argv.first)
       return usage_error("mutation testing is not supported yet; use doctor, analyze, report, compare, or collate") if argv.first == "mutate"
@@ -35,6 +41,29 @@ module Branchproof
       options = parse(argv)
       return usage_error("expected doctor, analyze, report, compare, or collate; use branchproof --help") unless options
 
+      report = analyze(options)
+      output_report(report, options)
+      write_step_summary(report, options)
+      report.exit_code
+    rescue ArgumentError => e
+      usage_error(e.message)
+    rescue JSON::ParserError => e
+      usage_error("invalid JSON limits: #{e.message}")
+    rescue SystemCallError, IOError => e
+      usage_error("report IO failed: #{e.message}")
+    end
+
+    private
+
+    def check_snapshot(args)
+      options = parse(["analyze", "--level", "1", *args])
+      raise ArgumentError, "check requires analysis options" unless options
+
+      report = analyze(options)
+      [JSON.parse(report_string(report, :json)), report.exit_code]
+    end
+
+    def analyze(options)
       inventory = build_inventory(options)
       changed_scope = if options[:changed_since]
                         ChangedScope.new(root: options[:project][:root], ref: options[:changed_since])
@@ -82,28 +111,23 @@ module Branchproof
                                 :diagnostics)) + Array(value(value(baseline, :analysis), :diagnostics))
       analysis = value(baseline, :analysis)
       minima = options[:level] == 1 ? [] : Array(value(baseline, :minima))
-      report = Report.new(inventory: inventory, evidence: value(baseline, :evidence) || snapshot,
-                          analysis: analysis, minima: minima, baseline: baseline, diagnostics: diagnostics,
-                          level: options[:level], missing_only: options[:missing_only], view: options[:view],
-                          run_metadata: run_metadata(options, baseline), minimum: options[:minimum],
-                          focus: options[:focus], top: options[:top], changed_scope: changed_scope,
-                          minimum_changed: options[:minimum_changed])
-      output_report(report, options)
-      write_step_summary(report, options)
-      report.exit_code
-    rescue ArgumentError => e
-      usage_error(e.message)
-    rescue JSON::ParserError => e
-      usage_error("invalid JSON limits: #{e.message}")
-    rescue SystemCallError, IOError => e
-      usage_error("report IO failed: #{e.message}")
+      Report.new(inventory: inventory, evidence: value(baseline, :evidence) || snapshot,
+                 analysis: analysis, minima: minima, baseline: baseline, diagnostics: diagnostics,
+                 level: options[:level], missing_only: options[:missing_only], view: options[:view],
+                 run_metadata: run_metadata(options, baseline), minimum: options[:minimum],
+                 focus: options[:focus], top: options[:top], changed_scope: changed_scope,
+                 minimum_changed: options[:minimum_changed])
     end
-
-    private
 
     def help
       @stdout.write(<<~HELP)
         Usage:
+          branchproof init [--dry-run] [--framework minitest|rspec]
+          branchproof check [SOURCE_GLOB ...] [--test TEST_GLOB] [--changed-since REF] [--save SNAPSHOT] [--top N] [--json]
+            [--include PATH] [--project auto|ruby|rails] [--framework auto|minitest|rspec] [--config PATH|--no-config]
+          branchproof gaps SNAPSHOT [--top N] [--json]
+          branchproof explain ID SNAPSHOT [--json]
+          branchproof verify BEFORE AFTER [--json]
           branchproof doctor [SOURCE_GLOB ...] [--test TEST_GLOB] [--include PATH|-I PATH] [--project auto|ruby|rails] [--framework auto|minitest|rspec]
             [--config PATH|--no-config] [--format terminal|json]
           branchproof analyze [SOURCE_GLOB ...] [--test TEST_GLOB] [--include PATH|-I PATH] [--project auto|ruby|rails] [--framework auto|minitest|rspec]
@@ -118,7 +142,7 @@ module Branchproof
           branchproof compare BEFORE AFTER [--format terminal|json] [--output PATH] [--fail-on-regression]
           branchproof collate REPORT... [--manifest PATH] [--format terminal|json|github|html] [--output PATH]
         mcdc accepts the same commands as a compatibility alias.
-        JSON always contains full evidence; --view requires terminal output.
+        --format json saves full evidence. The workflow flag --json prints a compact summary.
         github prints Actions annotations for the summary ranking and appends Markdown to $GITHUB_STEP_SUMMARY.
         HTML report output is self-contained and offline; it uses an integrated layout, so --view is unavailable.
         decision_tables is also accepted as an alias for the decision-tables view.

@@ -41,6 +41,7 @@ module Branchproof
   end
 
   class Configuration
+    def self.detect: (root: String, ?framework: String) -> record
     SCHEMA_VERSION: Integer
     PROJECTS: Array[String]
     FRAMEWORKS: Array[String]
@@ -381,6 +382,25 @@ module Branchproof
     def initialize: (document: document, level: Integer, coordinator: Report, ?selection: ReportSelection, ?path_prefix: String?) -> void
     def annotations: (?path_prefix: String?) -> String
     def step_summary: () -> String
+  end
+
+  class AgentReport
+    def initialize: (Hash[String, untyped] data) -> void
+    attr_reader data: Hash[String, untyped]
+    attr_reader ranking: SummaryRanking
+    def complete?: () -> bool
+    def to_h: (?top: Integer, ?focus: String?) -> record
+    def overview: () -> record
+  end
+
+  class Verification
+    def initialize: (AgentReport before, AgentReport after) -> void
+    def call: () -> record
+  end
+
+  class Workflow
+    def initialize: (untyped stdout) -> void
+    def call: (Array[String] argv) { (Array[String]) -> [Hash[String, untyped], Integer] } -> Integer
   end
 
   class CLI

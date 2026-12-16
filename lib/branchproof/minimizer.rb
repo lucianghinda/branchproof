@@ -42,7 +42,7 @@ module Branchproof
       candidate_cap = integer_limit(:exact_candidates, 32)
       exact_candidate_set = candidates.keys.length <= candidate_cap
       unless exact_candidate_set
-        selected = greedy(candidates.keys.sort, candidates, target)
+        selected = greedy(candidates.keys.sort, candidates)
         covered = selected.reduce(Set.new) { |set, candidate| set | candidates.fetch(candidate, Set.new) }
         status = covered >= target ? "BEST_FOUND" : "NOT_AVAILABLE"
         reasons = if status == "BEST_FOUND"
@@ -114,7 +114,7 @@ module Branchproof
 
     def search(candidates, target)
       ids = candidates.keys.sort
-      best = greedy(ids, candidates, target)
+      best = greedy(ids, candidates)
       nodes = 0
       limit = integer_limit(:exact_search_nodes, 100_000)
       exact = true
@@ -143,23 +143,24 @@ module Branchproof
       [best, exact, lower_bound, nodes]
     end
 
-    def greedy(ids, candidates, target)
-      positions = ids.each_with_index.to_h
-      chosen = []
-      chosen_set = Set.new
-      covered = Set.new
-      until covered >= target
-        available = ids.reject { |candidate| chosen_set.include?(candidate) }
-        id = available.max_by do |candidate|
-          [candidates[candidate].count { |obligation| !covered.include?(obligation) }, -positions[candidate]]
-        end
-        break unless id
-        break if candidates[id].all? { |obligation| covered.include?(obligation) }
-
-        chosen << id
-        chosen_set << id
-        covered |= candidates[id]
+    def greedy(ids, candidates)
+      # Each obligation can change the gains of its owners only once.
+      # Keep the original sorted ID order for deterministic tie breaking.
+      owners = Hash.new { |hash, key| hash[key] = [] }
+      gains = ids.each_with_index.map do |id, index|
+        candidates[id].each { |sign| owners[sign] << index }
+        candidates[id].size
       end
+      chosen = []
+      until owners.empty?
+        id = ids[gains.index(gains.max)]
+        chosen << id
+        candidates[id].each { |sign| owners.delete(sign)&.each { |index| gains[index] -= 1 } }
+      end
+      prune(chosen, candidates)
+    end
+
+    def prune(chosen, candidates)
       counts = coverage_counts(candidates.slice(*chosen))
       chosen.sort.reverse_each do |candidate|
         signs = candidates[candidate]

@@ -7,14 +7,14 @@ require "pathname"
 module Branchproof
   # Derives condition- and test-oriented rows from one report document.
   class CoverageIndex
-    attr_reader :conditions, :alternatives, :tests
+    attr_reader :conditions, :alternatives
 
     def initialize(document:)
       @document = symbolize(document || {})
-      @inventory = symbolize(@document[:source_inventory] || @document[:inventory] || {})
-      @evidence = symbolize(@document[:observations] || @document[:evidence] || {})
-      @analysis = symbolize(@document[:analysis] || {})
-      @baseline = symbolize(@document[:baseline] || {})
+      @inventory = @document[:source_inventory] || @document[:inventory] || {}
+      @evidence = @document[:observations] || @document[:evidence] || {}
+      @analysis = @document[:analysis] || {}
+      @baseline = @document[:baseline] || {}
       @vectors = records(@evidence, :vectors)
       @vectors_by_decision = @vectors.group_by { |vector| vector[:decision_id].to_s }
       @vectors_by_id = @vectors.to_h { |vector| [vector[:id].to_s, vector] }
@@ -28,7 +28,10 @@ module Branchproof
       end
       @conditions = build_conditions.freeze
       @alternatives = build_alternatives.freeze
-      @tests = build_tests.freeze
+    end
+
+    def tests
+      @tests ||= build_tests.freeze
     end
 
     def decision_tables

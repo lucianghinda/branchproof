@@ -13,6 +13,14 @@ module Branchproof
     FIELDS = %w[schema_version project framework sources tests include exclude minimum minimum_changed].freeze
 
     class << self
+      def detect(root:, framework: "auto")
+        project = Project.new(root: root, framework: framework).to_h
+        sources = %w[lib/**/*.rb app/**/*.rb].select { |pattern| Dir.glob(pattern, base: root).any? }
+        raise ArgumentError, "no Ruby files under lib or app" if sources.empty?
+
+        { schema_version: SCHEMA_VERSION, project: project[:kind], framework: project[:framework], sources: sources }
+      end
+
       def load(path:, root:, explicit: false, disabled: false)
         return nil if disabled
 

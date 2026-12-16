@@ -214,7 +214,7 @@ Dir.mktmpdir("branchproof-pipeline") do |dir|
         def vector_candidates(scope) = BranchproofPipelineBenchmark.measure_detail("vector_candidates") { super }
         def test_candidates(scope) = BranchproofPipelineBenchmark.measure_detail("test_candidates") { super }
         def search(candidates, target) = BranchproofPipelineBenchmark.measure_detail("search") { super }
-        def greedy(ids, candidates, target) = BranchproofPipelineBenchmark.measure_detail("greedy") { super }
+        def greedy(...) = BranchproofPipelineBenchmark.measure_detail("greedy") { super }
 
         private :target_obligations, :vector_candidates, :test_candidates, :search, :greedy
       end

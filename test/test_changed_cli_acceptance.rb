@@ -11,6 +11,27 @@ class TestChangedCLIAcceptance < Minitest::Test
   GEM_ROOT = File.expand_path("..", __dir__)
   EXECUTABLE = File.join(GEM_ROOT, "exe", "branchproof")
 
+  def test_check_ranks_only_changed_decisions_and_keeps_full_snapshot
+    with_project do |root, base|
+      result = cli("check", "--changed-since", base, "--json", "--save", "full.json", chdir: root)
+      assert_predicate result[:status], :success?, result[:stderr]
+      saved = JSON.parse(File.read(File.join(root, "full.json")))
+      assert_equal 2, saved.dig("analysis", "decisions").length
+      assert_equal base, result.dig(:json, "scope", "base_commit")
+      ids = result[:json]["gaps"].map { |gap| gap["id"] }
+      assert_equal saved.dig("changed_scope", "decision_ids"), ids
+      assert_equal result[:json], cli("gaps", "full.json", "--json", chdir: root)[:json]
+    end
+  end
+
+  def test_empty_changed_scope_does_not_fall_back_to_all_decisions
+    with_project(changed: false) do |root, base|
+      result = cli("check", "--changed-since", base, "--json", chdir: root)
+      assert_equal "empty", result.dig(:json, "scope", "status"), result[:stderr]
+      assert_empty result.dig(:json, "gaps")
+    end
+  end
+
   def test_normal_json_stays_at_1_4_and_changed_json_keeps_full_run_records
     with_project do |root, base|
       normal = analyze(root)
