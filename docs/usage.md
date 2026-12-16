@@ -291,6 +291,13 @@ examples. These selectors apply to the recorded spec revision. Comparisons
 require matching spec and declaration digests before matching example owners;
 changed specs and older reports without digests are treated conservatively.
 Runner output streams to stderr while JSON reports remain on stdout.
+
+If the worker exits before completing, the `worker_incomplete` diagnostic
+summarizes the exception and first project frame when available. JSON keeps
+up to 16 KiB per stream in `details.stderr` and `details.stdout`. Branchproof
+drops malformed UTF-8 bytes but does not redact application output. Check
+these fields for sensitive data before sharing the report.
+
 Pending, skipped, fixed-pending, and failed examples map to the corresponding
 baseline statuses; suite and context lifecycle events remain visible, and
 observations without a test owner are counted as unattributed. The same levels

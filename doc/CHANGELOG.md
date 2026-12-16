@@ -1,3 +1,10 @@
+## [Unreleased]
+
+### Fixed
+
+- Show the exception and first project frame when a worker fails to start.
+  JSON diagnostics retain bounded stdout and stderr tails for debugging.
+
 ## [0.13.1] - 2026-12-14
 
 ### Changed
