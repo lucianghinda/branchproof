@@ -84,6 +84,16 @@ class TestAgentWorkflow < Minitest::Test
     end
   end
 
+  def test_check_honors_the_explicit_selection_from_doctor
+    project do
+      File.write(".branchproof.json", "{}")
+      data = JSON.parse(cli("check", "lib/**/*.rb", "--test", "test/**/*_test.rb", "--no-config",
+                            "--framework", "minitest", "--json"))
+      assert data["complete"]
+      assert_equal 2, data.dig("baseline", "executed_tests")
+    end
+  end
+
   def test_verification_rejects_source_drift_and_invalid_reports
     project do
       cli("check", "--save", "before.json")

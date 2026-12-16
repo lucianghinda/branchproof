@@ -58,6 +58,7 @@ module Branchproof
     def check_options(parser)
       parser.on("--save FILE") { |path| @save = path }
       @analysis = []
+      parser.on("--no-config") { @analysis << "--no-config" }
       %w[test include framework project changed-since config].each do |name|
         parser.on("--#{name} VALUE") { |val| @analysis.push("--#{name}", val) }
       end

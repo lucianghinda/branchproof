@@ -124,6 +124,7 @@ module Branchproof
         Usage:
           branchproof init [--dry-run] [--framework minitest|rspec]
           branchproof check [SOURCE_GLOB ...] [--test TEST_GLOB] [--changed-since REF] [--save SNAPSHOT] [--top N] [--json]
+            [--include PATH] [--project auto|ruby|rails] [--framework auto|minitest|rspec] [--config PATH|--no-config]
           branchproof gaps SNAPSHOT [--top N] [--json]
           branchproof explain ID SNAPSHOT [--json]
           branchproof verify BEFORE AFTER [--json]

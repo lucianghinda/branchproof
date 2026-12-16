@@ -65,7 +65,7 @@ existing test discovery rules. Choose `--framework rspec` or
 
 1. Run `branchproof check --save before.json`. This runs the selection once
    at level 1, skipping expensive minimum-set search. Use source globs,
-   repeated `--test` or `--include`, `--config`, `--framework`, or `--project`
+   repeated `--test` or `--include`, `--config` or `--no-config`, `--framework`, or `--project`
    to adjust selection. Add `--changed-since REF` to rank only changed
    decisions. This uses a direct tracked worktree comparison, excludes
    untracked files and still runs the selected tests. An empty scope
