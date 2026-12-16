@@ -137,7 +137,9 @@ First check that Branchproof can find the source and test files:
 bundle exec branchproof doctor lib/access.rb --test test/access_test.rb
 ```
 
-Then run the tests through Branchproof:
+`ready` means the static setup checks passed. Doctor skips application boot,
+dependency loading, and test execution. Run the tests through Branchproof
+to check those steps:
 
 ```sh
 bundle exec branchproof analyze lib/access.rb \
