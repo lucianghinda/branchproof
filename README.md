@@ -205,6 +205,9 @@ bundle exec branchproof verify before.json after.json --json
 
 Only `check` runs tests in this example. The report lists candidate cases.
 Your application determines which inputs are possible and what to assert.
+On the development branch, [operand selection](docs/usage.md#operand-selection)
+also shows which parts of a fallback supplied the result. A logger can come
+from three different sources and still be truthy every time.
 See the [workflow guide](docs/usage.md#review-a-change) for scope and exit codes.
 
 ## Use it in your project

@@ -101,7 +101,9 @@ module Branchproof
     end
 
     def show_decision(row)
-      @stdout.puts "#{row[:file]}:#{row[:line]}  #{row[:expression]}  [#{row[:id]}]", "  #{row[:summary]}"
+      row => { file:, line:, expression:, id:, summary:, ** }
+      @stdout.puts "#{file}:#{line}  #{expression}  [#{id}]", "  #{summary}"
+      @stdout.puts "  #{OperandSelection.describe(row[:operand_selection])}" if row[:operand_selection]
       row[:missing_cases].each { |rule| show_candidate(row[:conditions], rule) }
       { unproven: "Unproven", missing_alternatives: "Missing", reaching_tests: "Reached by" }.each do |key, label|
         @stdout.puts "  #{label}: #{row[key].join(", ")}" if row[key].any?

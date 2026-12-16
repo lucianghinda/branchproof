@@ -94,6 +94,44 @@ the exit code, policy and scope as well as the counts. Use `report` with
 the original snapshot for all evidence. Compact output cannot replace a
 snapshot. The existing `analyze --format json` interface is unchanged.
 
+### Operand selection
+
+For a simple chain such as `configured || framework_logger || default_logger`,
+two questions matter. Which operand supplied the value? Did changing a
+condition independently change the truth of the result?
+
+```text
+Selected operands 1, 2, 3 of 3. Counts by position 7, 724, 2. Only truthy results observed. MC/DC needs an all-false case. Check whether the contract allows it before adding a test.
+```
+
+In this example every logger source supplied a result. Check that the tests
+assert the intended logger and precedence. If the last logger must exist,
+making it return nil just to change the score would violate that contract.
+An observed path alone cannot tell you what the test asserted.
+
+The terminal summary and `check`, `gaps` and `explain` show this evidence for
+supported flat symbolic `||` and `&&` chains recorded as `short_circuit`.
+Use `explain` with a decision ID to inspect a chain even if it has no gaps.
+The optional `operand_selection` field in compact JSON has these entries.
+
+- `operator` and `total` identify the chain and operand count.
+- `selected` and `unseen` list one-based positions in evaluation order.
+- `counts` lists completed evaluations per position, including executions
+  outside a test body. An aborted expression contributes no result.
+- `outcomes` lists the observed truth values of the chain. `terminal_outcomes`
+  lists those seen when the last operand supplied the value. An empty list
+  means that operand never supplied a completed result.
+- `guidance` describes what to check against the application contract.
+
+Ruby returns the first truthy operand of `||` or the first falsy operand of
+`&&`, otherwise the last operand. A final nil or false counts as selected.
+The report cannot distinguish nil from false. Direct predicates, mixed
+chains, keyword operators, guards, existing alternative decisions and chains
+without a usable completed trace do not receive this field. The projection
+requires matching operand spans and an unambiguous tree in the snapshot.
+It reads the snapshot without loading source files or rerunning the tests.
+Coverage, ranking, policy, verification and saved reports are unchanged.
+
 ## Check a project's setup
 
 Run `branchproof doctor` from the project root to check static setup facts before
