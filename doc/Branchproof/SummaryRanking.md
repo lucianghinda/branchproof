@@ -29,7 +29,7 @@ Not documented.
 ### `gaps()` <a id="method-i-gaps"></a> <a id="gaps-instance_method"></a>
 Not documented.
 
-### `initialize(document:, selection: = ReportSelection.new)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
+### `initialize(document:, selection: ReportSelection.new)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
 - **@return** [SummaryRanking] a new instance of SummaryRanking
 
 ### `unsupported_count()` <a id="method-i-unsupported_count"></a> <a id="unsupported_count-instance_method"></a>

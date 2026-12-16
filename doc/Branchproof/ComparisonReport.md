@@ -12,7 +12,7 @@ Renders the offline document returned by Comparison.
 Not documented.
 
 ## Public Instance Methods
-### `exit_code(fail_on_regression: = false)` <a id="method-i-exit_code"></a> <a id="exit_code-instance_method"></a>
+### `exit_code(fail_on_regression: false)` <a id="method-i-exit_code"></a> <a id="exit_code-instance_method"></a>
 Not documented.
 
 ### `initialize(document:)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>

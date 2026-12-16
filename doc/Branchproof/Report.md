@@ -39,7 +39,7 @@ Not documented.
 Not documented.
 
 ## Public Class Methods
-### `from_document(document:, level: = nil, view: = :decisions, missing_only: = false, focus: = nil, top: = nil, minimum: = nil, minimum_changed: = nil)` <a id="method-c-from_document"></a> <a id="from_document-class_method"></a>
+### `from_document(document:, level: nil, view: :decisions, missing_only: false, focus: nil, top: nil, minimum: nil, minimum_changed: nil)` <a id="method-c-from_document"></a> <a id="from_document-class_method"></a>
 Not documented.
 
 ## Public Instance Methods
@@ -95,7 +95,7 @@ Not documented.
 ### `exit_code()` <a id="method-i-exit_code"></a> <a id="exit_code-instance_method"></a>
 Not documented.
 
-### `initialize(inventory:, evidence:, analysis:, minima:, baseline:, diagnostics:, level: = 3, missing_only: = false, view: = :decisions, run_metadata: = {}, saved_document: = nil, focus: = nil, top: = nil, minimum: = nil, changed_scope: = nil, minimum_changed: = nil)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
+### `initialize(inventory:, evidence:, analysis:, minima:, baseline:, diagnostics:, level: 3, missing_only: false, view: :decisions, run_metadata: {}, saved_document: nil, focus: nil, top: nil, minimum: nil, changed_scope: nil, minimum_changed: nil)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
 - **@raise** [ArgumentError]
 - **@return** [Report] a new instance of Report
 
@@ -105,7 +105,7 @@ Not documented.
 ### `step_summary()` <a id="method-i-step_summary"></a> <a id="step_summary-instance_method"></a>
 Markdown job summary for GitHub Actions ($GITHUB_STEP_SUMMARY).
 
-### `write(io:, format:, path_prefix: = nil)` <a id="method-i-write"></a> <a id="write-instance_method"></a>
+### `write(io:, format:, path_prefix: nil)` <a id="method-i-write"></a> <a id="write-instance_method"></a>
 path_prefix is only used by :github, to make annotation paths
 repository-relative.
 - **@raise** [ArgumentError]

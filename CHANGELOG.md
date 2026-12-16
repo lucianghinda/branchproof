@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-16
+
 ### Added
 
 - Start with `init` and `check`, then use `gaps`, `explain`, and `verify` to
@@ -13,6 +15,7 @@
 
 ### Fixed
 
+- Clarify which project checks `doctor` performs before a test run.
 - Show the exception and first project frame when a worker fails to start.
   JSON diagnostics retain bounded stdout and stderr tails for debugging.
 

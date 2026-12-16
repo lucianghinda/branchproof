@@ -11,7 +11,7 @@ rubocop:disable-next Metrics/ClassLength -- Git capture phases share one
 validated process context.
 
 ## Public Instance Methods
-### `call(include_patch_lines: = false)` <a id="method-i-call"></a> <a id="call-instance_method"></a>
+### `call(include_patch_lines: false)` <a id="method-i-call"></a> <a id="call-instance_method"></a>
 rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity,
 Metrics/MethodLength -- Capture order is security-sensitive.
 

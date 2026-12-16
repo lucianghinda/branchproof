@@ -32,6 +32,6 @@ Not documented.
 ### `document(source_files:, test_files:)` <a id="method-i-document"></a> <a id="document-instance_method"></a>
 Not documented.
 
-### `initialize(options:, runtime: = { engine: RUBY_ENGINE, version: RUBY_VERSION }, loaded_features: = $LOADED_FEATURES, gem_sources: = { activated: Gem.loaded_specs,
+### `initialize(options:, runtime: { engine: RUBY_ENGINE, version: RUBY_VERSION }, loaded_features: $LOADED_FEATURES, gem_sources: { activated: Gem.loaded_specs,
                                   discoverable: ->(name) { Gem::Specification.find_all_by_name(name) } })` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
 - **@return** [Doctor] a new instance of Doctor

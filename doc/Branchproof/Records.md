@@ -22,7 +22,7 @@ Not documented.
 ### `deep_freeze(value)` <a id="method-c-deep_freeze"></a> <a id="deep_freeze-class_method"></a>
 Not documented.
 
-### `diagnostic(code:, message:, severity: = "warning", source_id: = nil, decision_id: = nil, execution_id: = nil, test_id: = nil, details: = {})` <a id="method-c-diagnostic"></a> <a id="diagnostic-class_method"></a>
+### `diagnostic(code:, message:, severity: "warning", source_id: nil, decision_id: nil, execution_id: nil, test_id: nil, details: {})` <a id="method-c-diagnostic"></a> <a id="diagnostic-class_method"></a>
 Not documented.
 
 ### `id(value)` <a id="method-c-id"></a> <a id="id-class_method"></a>
@@ -34,5 +34,5 @@ Not documented.
 ### `normalize_unknown(value)` <a id="method-c-normalize_unknown"></a> <a id="normalize_unknown-class_method"></a>
 Not documented.
 
-### `source_id(relative_path:, digest:, encoding: = "UTF-8")` <a id="method-c-source_id"></a> <a id="source_id-class_method"></a>
+### `source_id(relative_path:, digest:, encoding: "UTF-8")` <a id="method-c-source_id"></a> <a id="source_id-class_method"></a>
 Not documented.

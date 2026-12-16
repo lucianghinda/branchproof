@@ -35,7 +35,7 @@ Not documented.
 Not documented.
 
 ## Public Instance Methods
-### `initialize(document:, level:, coordinator:, missing_only: = false, selection: = ReportSelection.new)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
+### `initialize(document:, level:, coordinator:, missing_only: false, selection: ReportSelection.new)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
 - **@return** [SummaryReport] a new instance of SummaryReport
 
 ### `render()` <a id="method-i-render"></a> <a id="render-instance_method"></a>

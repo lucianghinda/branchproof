@@ -22,7 +22,7 @@ Not documented.
 ### `initialize(runtime:)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
 - **@return** [MinitestAdapter] a new instance of MinitestAdapter
 
-### `run(test_files:, runner_args:, on_complete:, before_load: = nil)` <a id="method-i-run"></a> <a id="run-instance_method"></a>
+### `run(test_files:, runner_args:, on_complete:, before_load: nil)` <a id="method-i-run"></a> <a id="run-instance_method"></a>
 Not documented.
 
 ### `validate_runner!()` <a id="method-i-validate_runner-21"></a> <a id="validate_runner!-instance_method"></a>

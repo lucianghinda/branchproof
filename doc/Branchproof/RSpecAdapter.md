@@ -40,7 +40,7 @@ Not documented.
 ### `reject_execution!(message)` <a id="method-i-reject_execution-21"></a> <a id="reject_execution!-instance_method"></a>
 - **@raise** [@run_error]
 
-### `run(test_files:, runner_args:, on_complete:, before_load: = nil, after_load: = nil, test_selection_explicit: = false)` <a id="method-i-run"></a> <a id="run-instance_method"></a>
+### `run(test_files:, runner_args:, on_complete:, before_load: nil, after_load: nil, test_selection_explicit: false)` <a id="method-i-run"></a> <a id="run-instance_method"></a>
 rubocop:disable-next Metrics/ParameterLists
 
 ### `validate_runner!()` <a id="method-i-validate_runner-21"></a> <a id="validate_runner!-instance_method"></a>

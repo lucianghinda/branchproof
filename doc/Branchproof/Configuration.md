@@ -24,5 +24,8 @@ Not documented.
 Not documented.
 
 ## Public Class Methods
-### `load(path:, root:, explicit: = false, disabled: = false)` <a id="method-c-load"></a> <a id="load-class_method"></a>
+### `detect(root:, framework: "auto")` <a id="method-c-detect"></a> <a id="detect-class_method"></a>
+- **@raise** [ArgumentError]
+
+### `load(path:, root:, explicit: false, disabled: false)` <a id="method-c-load"></a> <a id="load-class_method"></a>
 Not documented.

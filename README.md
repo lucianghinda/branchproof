@@ -179,8 +179,8 @@ Run `doctor` to check the selected files, then use a `NOT_PROVEN` result to choo
 
 ## Review a change with an AI agent
 
-These commands are available on the development branch. For the published
-0.13.1 gem, use the [agent skill](https://github.com/lucianghinda/branchproof-skills)
+These commands require Branchproof 0.14.0 or later. For 0.13.1,
+use the [agent skill](https://github.com/lucianghinda/branchproof-skills)
 with `analyze` and `report`.
 
 Try asking your agent to find one missing behavior in a pull request.

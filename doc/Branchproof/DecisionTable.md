@@ -59,7 +59,7 @@ Not documented.
 Not documented.
 
 ## Public Class Methods
-### `build(decision:, vectors: = [], limits: = {}, reachability: = true)` <a id="method-c-build"></a> <a id="build-class_method"></a>
+### `build(decision:, vectors: [], limits: {}, reachability: true)` <a id="method-c-build"></a> <a id="build-class_method"></a>
 Builds the reduced, runtime-overlaid table for one Boolean decision.
 - **@raise** [ArgumentError]
 
@@ -107,7 +107,7 @@ line up with don't-care positions.
 ### `not_calculated(decision_id, reason)` <a id="method-c-not_calculated"></a> <a id="not_calculated-class_method"></a>
 Not documented.
 
-### `overlay(decision_id:, rules:, vectors:, reachability: = true, indexed: = false)` <a id="method-c-overlay"></a> <a id="overlay-class_method"></a>
+### `overlay(decision_id:, rules:, vectors:, reachability: true, indexed: false)` <a id="method-c-overlay"></a> <a id="overlay-class_method"></a>
 Not documented.
 
 ### `overlay_rule(decision_id, rule, vectors, diagnostics)` <a id="method-c-overlay_rule"></a> <a id="overlay_rule-class_method"></a>
@@ -126,7 +126,7 @@ representable; anything else leaves the table uncalculated rather than
 producing a table that does not describe the decision.
 - **@return** [Boolean]
 
-### `rule(decision_id, conditions, path, index, reachability: = true, prepared_constraints: = nil)` <a id="method-c-rule"></a> <a id="rule-class_method"></a>
+### `rule(decision_id, conditions, path, index, reachability: true, prepared_constraints: nil)` <a id="method-c-rule"></a> <a id="rule-class_method"></a>
 rubocop:disable-next Metrics/ParameterLists
 
 ### `rule_id(decision_id, values, outcome)` <a id="method-c-rule_id"></a> <a id="rule_id-class_method"></a>
@@ -137,10 +137,10 @@ name, a runtime observation, or the Minitest seed.
 ### `signature(values, outcome)` <a id="method-c-signature"></a> <a id="signature-class_method"></a>
 Not documented.
 
-### `static_reachability(conditions, values, prepared_constraints: = nil)` <a id="method-c-static_reachability"></a> <a id="static_reachability-class_method"></a>
+### `static_reachability(conditions, values, prepared_constraints: nil)` <a id="method-c-static_reachability"></a> <a id="static_reachability-class_method"></a>
 Conservative static reachability: prove impossibility, or answer unknown.
 
-### `summary(decision_id:, rules:, diagnostics:, reachability_analyzed: = true)` <a id="method-c-summary"></a> <a id="summary-class_method"></a>
+### `summary(decision_id:, rules:, diagnostics:, reachability_analyzed: true)` <a id="method-c-summary"></a> <a id="summary-class_method"></a>
 Not documented.
 
 ### `unavailable_reason(decision, limits)` <a id="method-c-unavailable_reason"></a> <a id="unavailable_reason-class_method"></a>

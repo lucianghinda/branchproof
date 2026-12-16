@@ -321,6 +321,10 @@ Branchproof::Evidence.snapshot,Method,Branchproof/Evidence.md#method-i-snapshot
 Branchproof::Evidence.test_phase_counts,Method,Branchproof/Evidence.md#method-i-test_phase_counts
 Branchproof::Evidence.inventory,Attribute,Branchproof/Evidence.md#attribute-i-inventory
 Branchproof::Evidence.run_id,Attribute,Branchproof/Evidence.md#attribute-i-run_id
+Branchproof::Workflow,Class,Branchproof/Workflow.md
+Branchproof::Workflow.COMMANDS,Constant,Branchproof/Workflow.md#constant-COMMANDS
+Branchproof::Workflow.call,Method,Branchproof/Workflow.md#method-i-call
+Branchproof::Workflow.initialize,Method,Branchproof/Workflow.md#method-i-initialize
 Branchproof::Collation,Class,Branchproof/Collation.md
 Branchproof::Collation.SCHEMA_VERSIONS,Constant,Branchproof/Collation.md#constant-SCHEMA_VERSIONS
 Branchproof::Collation.STATUS_ORDER,Constant,Branchproof/Collation.md#constant-STATUS_ORDER
@@ -368,6 +372,14 @@ Branchproof::HtmlReport,Class,Branchproof/HtmlReport.md
 Branchproof::HtmlReport.STYLE,Constant,Branchproof/HtmlReport.md#constant-STYLE
 Branchproof::HtmlReport.initialize,Method,Branchproof/HtmlReport.md#method-i-initialize
 Branchproof::HtmlReport.render,Method,Branchproof/HtmlReport.md#method-i-render
+Branchproof::AgentReport,Class,Branchproof/AgentReport.md
+Branchproof::AgentReport.LIMIT,Constant,Branchproof/AgentReport.md#constant-LIMIT
+Branchproof::AgentReport.complete?,Method,Branchproof/AgentReport.md#method-i-complete-3F
+Branchproof::AgentReport.initialize,Method,Branchproof/AgentReport.md#method-i-initialize
+Branchproof::AgentReport.overview,Method,Branchproof/AgentReport.md#method-i-overview
+Branchproof::AgentReport.to_h,Method,Branchproof/AgentReport.md#method-i-to_h
+Branchproof::AgentReport.data,Attribute,Branchproof/AgentReport.md#attribute-i-data
+Branchproof::AgentReport.ranking,Attribute,Branchproof/AgentReport.md#attribute-i-ranking
 Branchproof::Instrumenter,Class,Branchproof/Instrumenter.md
 Branchproof::Instrumenter.RUNTIME,Constant,Branchproof/Instrumenter.md#constant-RUNTIME
 Branchproof::Instrumenter.rewrite,Method,Branchproof/Instrumenter.md#method-i-rewrite
@@ -386,6 +398,10 @@ Branchproof::SavedReport.COMPLETENESS_FIELDS,Constant,Branchproof/SavedReport.md
 Branchproof::SavedReport.initialize,Method,Branchproof/SavedReport.md#method-i-initialize
 Branchproof::SavedReport.validate!,Method,Branchproof/SavedReport.md#method-i-validate-21
 Branchproof::SavedReport.read,Method,Branchproof/SavedReport.md#method-c-read
+Branchproof::Verification,Class,Branchproof/Verification.md
+Branchproof::Verification.SELECTION,Constant,Branchproof/Verification.md#constant-SELECTION
+Branchproof::Verification.call,Method,Branchproof/Verification.md#method-i-call
+Branchproof::Verification.initialize,Method,Branchproof/Verification.md#method-i-initialize
 Branchproof::ChangedScope,Class,Branchproof/ChangedScope.md
 Branchproof::ChangedScope.call,Method,Branchproof/ChangedScope.md#method-i-call
 Branchproof::ChangedScope.initialize,Method,Branchproof/ChangedScope.md#method-i-initialize
@@ -395,6 +411,7 @@ Branchproof::Configuration.PROJECTS,Constant,Branchproof/Configuration.md#consta
 Branchproof::Configuration.FRAMEWORKS,Constant,Branchproof/Configuration.md#constant-FRAMEWORKS
 Branchproof::Configuration.MINIMUM_CRITERIA,Constant,Branchproof/Configuration.md#constant-MINIMUM_CRITERIA
 Branchproof::Configuration.FIELDS,Constant,Branchproof/Configuration.md#constant-FIELDS
+Branchproof::Configuration.detect,Method,Branchproof/Configuration.md#method-c-detect
 Branchproof::Configuration.load,Method,Branchproof/Configuration.md#method-c-load
 Branchproof::GithubReport,Class,Branchproof/GithubReport.md
 Branchproof::GithubReport.MARKDOWN_ROWS,Constant,Branchproof/GithubReport.md#constant-MARKDOWN_ROWS
@@ -420,9 +437,9 @@ Branchproof::RSpecAdapter::UnsupportedRunner.diagnostic_code,Method,Branchproof/
 Branchproof::CoverageIndex,Class,Branchproof/CoverageIndex.md
 Branchproof::CoverageIndex.decision_tables,Method,Branchproof/CoverageIndex.md#method-i-decision_tables
 Branchproof::CoverageIndex.initialize,Method,Branchproof/CoverageIndex.md#method-i-initialize
+Branchproof::CoverageIndex.tests,Method,Branchproof/CoverageIndex.md#method-i-tests
 Branchproof::CoverageIndex.alternatives,Attribute,Branchproof/CoverageIndex.md#attribute-i-alternatives
 Branchproof::CoverageIndex.conditions,Attribute,Branchproof/CoverageIndex.md#attribute-i-conditions
-Branchproof::CoverageIndex.tests,Attribute,Branchproof/CoverageIndex.md#attribute-i-tests
 Branchproof::FocusedReport,Class,Branchproof/FocusedReport.md
 Branchproof::FocusedReport.DECISION_TABLE_LABELS,Constant,Branchproof/FocusedReport.md#constant-DECISION_TABLE_LABELS
 Branchproof::FocusedReport.initialize,Method,Branchproof/FocusedReport.md#method-i-initialize
