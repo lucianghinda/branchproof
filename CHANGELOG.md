@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+### Added
+
+- See which operands supplied results in simple `||` and `&&` chains in the
+  terminal summary and in `check`, `gaps` and `explain`. This extra evidence
+  leaves MC/DC scores, thresholds and snapshot formats unchanged.
+
 ## [0.14.0] - 2026-12-16
 
 ### Added

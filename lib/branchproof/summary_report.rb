@@ -170,6 +170,8 @@ module Branchproof
       gaps.each_with_index do |decision, position|
         lines << "  #{position + 1}. #{location(decision)}  #{self.class.one_line(decision.expression)}"
         lines << "     #{self.class.gap_summary(decision)}"
+        selection = decision.operand_selection
+        lines << "     #{OperandSelection.describe(selection)}" if selection
         if @level >= 2
           lines << "     Cases to test: #{decision.cases_to_test}"
           self.class.case_lines(decision, @coordinator).each { |line| lines << "     #{line}" }

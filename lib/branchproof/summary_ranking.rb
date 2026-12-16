@@ -14,7 +14,7 @@ module Branchproof
   class SummaryRanking
     Decision = Struct.new(:id, :relative_path, :line, :column, :expression, :kind, :context, :unexecuted,
                           :missing_rules, :required_rules, :table_calculated, :unproven_conditions,
-                          :conditions, :missing_alternatives, :alternatives, :test_ids,
+                          :conditions, :missing_alternatives, :alternatives, :test_ids, :operand_selection,
                           keyword_init: true) do
       def missing_total = missing_rules.length + unproven_conditions.length + missing_alternatives.length
       def gap? = unexecuted || missing_total.positive?
@@ -102,6 +102,7 @@ module Branchproof
           line: fetch(decision, :line), column: fetch(decision, :column),
           expression: fetch(decision, :expression).to_s, kind: kind(decision), context: fetch(decision, :context),
           unexecuted: !executed_decision_ids.include?(id),
+          operand_selection: @index.operand_selections[id],
           missing_rules: calculated ? table[:rules].select { |rule| rule[:coverage].to_s == "missing" } : [],
           required_rules: calculated ? table[:required_rules].to_i : 0, table_calculated: calculated ? true : false,
           unproven_conditions: condition_rows.reject { |row| row[:status].to_s.upcase == "PROVEN" },

@@ -307,12 +307,19 @@ module Branchproof
     def self.alternative_decision?: (record decision) -> bool
   end
 
+  class OperandSelection
+    def self.describe: (record selection) -> String
+    def initialize: (record decision) -> void
+    def summarize: (Array[record] vectors) -> record?
+  end
+
   class CoverageIndex
     def initialize: (document: document) -> void
     attr_reader conditions: Array[record]
     attr_reader alternatives: Array[record]
     attr_reader tests: Array[record]
     attr_reader decision_tables: Array[record]
+    def operand_selections: () -> Hash[String, record]
   end
 
   class FocusedReport
@@ -340,6 +347,7 @@ module Branchproof
       attr_reader test_ids: Array[String]
       def missing_total: () -> Integer
       def gap?: () -> bool
+      def operand_selection: () -> record?
       def cases_to_test: () -> Integer
       def rule_cases?: () -> bool
     end

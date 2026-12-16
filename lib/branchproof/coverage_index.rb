@@ -3,6 +3,7 @@
 # rubocop:disable Metrics/ClassLength, Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity, Metrics/BlockLength
 
 require "pathname"
+require_relative "operand_selection"
 
 module Branchproof
   # Derives condition- and test-oriented rows from one report document.
@@ -36,6 +37,16 @@ module Branchproof
 
     def decision_tables
       @decision_tables ||= build_decision_tables.freeze
+    end
+
+    def operand_selections
+      @operand_selections ||= records(@inventory, :decisions).each_with_object({}) do |decision, selections|
+        next unless decision[:context] == "short_circuit" && decision[:support_status] == "SUPPORTED"
+
+        id = decision[:id].to_s
+        selection = OperandSelection.new(decision).summarize(@vectors_by_decision.fetch(id, []))
+        selections[id] = selection if selection
+      end
     end
 
     private

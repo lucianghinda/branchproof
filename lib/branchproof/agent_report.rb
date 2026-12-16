@@ -68,6 +68,12 @@ module Branchproof
     end
 
     def project(decision)
+      row = details(decision)
+      row[:operand_selection] = decision.operand_selection if decision.operand_selection
+      row
+    end
+
+    def details(decision)
       { id: decision.id, file: decision.relative_path, line: decision.line, expression: text(decision.expression),
         unexecuted: decision.unexecuted, summary: SummaryReport.gap_summary(decision),
         conditions: expressions(decision.conditions, 20), unproven: expressions(decision.unproven_conditions),
