@@ -18,6 +18,6 @@ Not documented.
 ### `call()` <a id="method-i-call"></a> <a id="call-instance_method"></a>
 Not documented.
 
-### `initialize(inputs:, expected_shards: = nil)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
+### `initialize(inputs:, expected_shards: nil)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
 - **@raise** [ArgumentError]
 - **@return** [Collation] a new instance of Collation

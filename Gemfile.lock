@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    branchproof (0.13.1)
+    branchproof (0.14.0)
       prism (>= 1.0, < 2)
 
 GEM
@@ -103,7 +103,7 @@ DEPENDENCIES
 
 CHECKSUMS
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
-  branchproof (0.13.1)
+  branchproof (0.14.0)
   bundler (4.0.19) sha256=b48056e4c77fb3853cc47775b5447ede44aaa4f53c32f168014ab4fe86587d47
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962

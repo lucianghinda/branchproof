@@ -54,6 +54,46 @@ gem "rspec", "~> 3.13.0", require: false
 JSON without loading either test framework, so reports can be used in a
 minimal deployment or offline environment.
 
+## Review a change
+
+Run `branchproof init --dry-run` to preview a project configuration.
+`branchproof init` creates `.branchproof.json` only if the path is unused.
+It detects Rails, looks for Ruby files under `app` and `lib`, and uses the
+existing test discovery rules. Choose `--framework rspec` or
+`--framework minitest` when both layouts exist. Review the files with
+`branchproof doctor` before running tests.
+
+1. Run `branchproof check --save before.json`. This runs the selection once
+   at level 1, skipping expensive minimum-set search. Use source globs,
+   repeated `--test` or `--include`, `--config` or `--no-config`, `--framework`, or `--project`
+   to adjust selection. Add `--changed-since REF` to rank only changed
+   decisions. This uses a direct tracked worktree comparison, excludes
+   untracked files and still runs the selected tests. An empty scope
+   means there are no selected changes to assess.
+2. Read `branchproof gaps before.json --top 3`. Use a decision ID or a
+   unique prefix in `branchproof explain ID before.json`. These commands
+   read saved evidence without loading application code. A decision table
+   lists condition values in expression order. A candidate outcome applies
+   to the predicate. Confirm feasibility and the expected business result.
+3. Add a focused test, then repeat the exact check with `--save after.json`.
+   Snapshots contain source and test details. Keep them private. Existing
+   paths are refused. Omit `--save` for a one-off check.
+4. Run `branchproof verify before.json after.json --json`. It compares all
+   selected decisions regardless of display limits. Exit 0 requires a
+   previously open gap, no remaining supported gaps and a passing final
+   report. Exit 1 means unresolved. Inspect `closed`, `remaining` and
+   `regressed` for partial progress. Exit 2 signals invalid usage or
+   incomparable evidence such as changed sources, removed tests, skips or
+   incomplete runs. Unsupported syntax stays outside the proof.
+
+Use `--json` on check, gaps, explain and verify to send compact results to
+an agent. Check and gaps show five decisions by default. Each row samples
+up to five missing cases, unproven expressions, missing alternatives and
+reaching tests. A complete run can have gaps or fail a threshold. Check
+the exit code, policy and scope as well as the counts. Use `report` with
+the original snapshot for all evidence. Compact output cannot replace a
+snapshot. The existing `analyze --format json` interface is unchanged.
+
 ## Check a project's setup
 
 Run `branchproof doctor` from the project root to check static setup facts before

@@ -14,7 +14,7 @@ parsed current source and hunk ranges.
 Not documented.
 
 ## Public Instance Methods
-### `call(bytes:, path:, decisions:, hunks:, old_bytes: = "")` <a id="method-i-call"></a> <a id="call-instance_method"></a>
+### `call(bytes:, path:, decisions:, hunks:, old_bytes: "")` <a id="method-i-call"></a> <a id="call-instance_method"></a>
 rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity,
 Metrics/MethodLength, Metrics/PerceivedComplexity -- Keeps one Prism walk
 across all supported contexts.

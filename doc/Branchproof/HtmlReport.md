@@ -15,7 +15,7 @@ Keep complete HTML fragments together so their semantic structure is visible.
 rubocop:disable Layout/LineLength
 
 ## Public Instance Methods
-### `initialize(document:, level:, coordinator:, missing_only: = false, selection: = ReportSelection.new)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
+### `initialize(document:, level:, coordinator:, missing_only: false, selection: ReportSelection.new)` <a id="method-i-initialize"></a> <a id="initialize-instance_method"></a>
 - **@return** [HtmlReport] a new instance of HtmlReport
 
 ### `render()` <a id="method-i-render"></a> <a id="render-instance_method"></a>

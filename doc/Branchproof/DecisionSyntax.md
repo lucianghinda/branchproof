@@ -16,7 +16,7 @@ Not documented.
 Not documented.
 
 ## Public Instance Methods
-### `flow_decisions_for(program, bytes, source_id, file_reasons = [], encoding = "UTF-8", nodes: = nil)` <a id="method-i-flow_decisions_for"></a> <a id="flow_decisions_for-instance_method"></a>
+### `flow_decisions_for(program, bytes, source_id, file_reasons = [], encoding = "UTF-8", nodes: nil)` <a id="method-i-flow_decisions_for"></a> <a id="flow_decisions_for-instance_method"></a>
 nodes: flow-decision nodes already collected by a caller's own AST walk
 (Source merges this discovery into one pass). Falls back to its own walk when
 nothing is passed in, so this method still works standalone.
