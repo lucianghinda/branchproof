@@ -1,5 +1,16 @@
 ## [Unreleased]
 
+### Added
+
+- Start with `init` and `check`, then use `gaps`, `explain`, and `verify` to
+  inspect saved evidence offline. Add `--json` to the four reporting commands
+  for compact output. Existing full JSON reports remain compatible.
+
+### Changed
+
+- Track remaining coverage gains incrementally during greedy minimization.
+  Build per-test report rows only when a view needs them.
+
 ### Fixed
 
 - Show the exception and first project frame when a worker fails to start.

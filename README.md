@@ -177,6 +177,36 @@ Decision-table coverage also reaches 100%: all three rules have evidence. The co
 
 Run `doctor` to check the selected files, then use a `NOT_PROVEN` result to choose a test and rerun the analysis. The missing values are candidates, so confirm they are possible in your application and assert the intended behavior.
 
+## Review a change with an AI agent
+
+These commands are available on the development branch. For the published
+0.13.1 gem, use the [agent skill](https://github.com/lucianghinda/branchproof-skills)
+with `analyze` and `report`.
+
+Try asking your agent to find one missing behavior in a pull request.
+
+> Review the decisions I changed since origin/main. Find a case the tests
+> missed, check the intended outcome against the requirements, and add a test
+> for it. Keep application code and coverage policy unchanged. Show me what
+> closed and what remains uncertain.
+
+Replace `origin/main` with the base commit you want to compare against.
+Use fresh snapshot names in a private directory.
+
+```sh
+bundle exec branchproof init --dry-run
+bundle exec branchproof doctor
+bundle exec branchproof check --changed-since origin/main --save before.json --json
+bundle exec branchproof gaps before.json --top 3
+# Add a test, then repeat the same selection.
+bundle exec branchproof check --changed-since origin/main --save after.json --json
+bundle exec branchproof verify before.json after.json --json
+```
+
+Only `check` runs tests in this example. The report lists candidate cases.
+Your application determines which inputs are possible and what to assert.
+See the [workflow guide](docs/usage.md#review-a-change) for scope and exit codes.
+
 ## Use it in your project
 
 Start with a source file and its tests. Expand the selection when you need broader coverage.
