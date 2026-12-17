@@ -210,6 +210,25 @@ also shows which parts of a fallback supplied the result. A logger can come
 from three different sources and still be truthy every time.
 See the [workflow guide](docs/usage.md#review-a-change) for scope and exit codes.
 
+### Find the test that catches a change
+
+On the development branch, start with a tracked edit and a recent snapshot.
+For example, if the minimum age changed from `age > 18` to `age >= 18`,
+look for a test at exactly 18.
+
+```sh
+bundle exec branchproof review --base origin/main app/models/policy.rb
+bundle exec branchproof impact app/models/policy.rb:42 --snapshot before.json
+# After adding a test, replay it only if you trust both revisions.
+bundle exec branchproof regression --base origin/main --test test/models/policy_test.rb
+```
+
+[Review](docs/review.md) compares Ruby expressions. [Impact](docs/impact.md)
+shows which tests reached the recorded decision. [Regression](docs/regression.md)
+runs the current test file against both implementations and reports whether an
+assertion caught the difference. Temporary copies still share external services.
+All three accept `--json`.
+
 ## Use it in your project
 
 Start with a source file and its tests. Expand the selection when you need broader coverage.

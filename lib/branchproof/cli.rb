@@ -29,6 +29,12 @@ module Branchproof
       return help if [["--help"], ["help"], ["analyze", "--help"], ["collate", "--help"]].include?(argv)
       return doctor_command(argv.drop(1)) if argv.first == "doctor"
 
+      if %w[review impact regression].include?(argv.first)
+        return help if argv.drop(1) == ["--help"]
+
+        return Branchproof.const_get(argv.first.capitalize, false).new(stdout: @stdout).call(argv.drop(1))
+      end
+
       if Workflow::COMMANDS.include?(argv.first)
         return help if argv.drop(1) == ["--help"]
 
@@ -128,6 +134,9 @@ module Branchproof
           branchproof gaps SNAPSHOT [--top N] [--json]
           branchproof explain ID SNAPSHOT [--json]
           branchproof verify BEFORE AFTER [--json]
+          branchproof review [--base REF] [PATH ...] [--json]
+          branchproof impact PATH[:LINE] --snapshot FILE [--json]
+          branchproof regression --base REF --test FILE [--json]
           branchproof doctor [SOURCE_GLOB ...] [--test TEST_GLOB] [--include PATH|-I PATH] [--project auto|ruby|rails] [--framework auto|minitest|rspec]
             [--config PATH|--no-config] [--format terminal|json]
           branchproof analyze [SOURCE_GLOB ...] [--test TEST_GLOB] [--include PATH|-I PATH] [--project auto|ruby|rails] [--framework auto|minitest|rspec]

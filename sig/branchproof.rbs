@@ -406,6 +406,21 @@ module Branchproof
     def call: () -> record
   end
 
+  class Review
+    def initialize: (stdout: untyped) -> void
+    def call: (Array[String]) -> Integer
+  end
+
+  class Impact
+    def initialize: (stdout: untyped) -> void
+    def call: (Array[String]) -> Integer
+  end
+
+  class Regression
+    def initialize: (stdout: untyped) -> void
+    def call: (Array[String]) -> Integer
+  end
+
   class Workflow
     def initialize: (untyped stdout) -> void
     def call: (Array[String] argv) { (Array[String]) -> [Hash[String, untyped], Integer] } -> Integer

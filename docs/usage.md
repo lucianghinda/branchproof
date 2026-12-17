@@ -56,6 +56,12 @@ minimal deployment or offline environment.
 
 ## Review a change
 
+The development branch adds three optional commands. Use [review](review.md)
+to compare tracked decisions with a commit, [impact](impact.md) to find tests
+in a saved snapshot, and [regression](regression.md) to replay a test against
+both implementations. Only regression executes project code among these three.
+They leave coverage scores and saved report formats unchanged.
+
 Run `branchproof init --dry-run` to preview a project configuration.
 `branchproof init` creates `.branchproof.json` only if the path is unused.
 It detects Rails, looks for Ruby files under `app` and `lib`, and uses the

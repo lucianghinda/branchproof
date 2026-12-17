@@ -2,6 +2,10 @@
 
 ### Added
 
+- Compare tracked Ruby decisions with `review`, find tests that reached them
+  with `impact`, and replay a test against current and previous application
+  code with `regression`. Each command supports terminal and JSON output.
+
 - See which operands supplied results in simple `||` and `&&` chains in the
   terminal summary and in `check`, `gaps` and `explain`. This extra evidence
   leaves MC/DC scores, thresholds and snapshot formats unchanged.
