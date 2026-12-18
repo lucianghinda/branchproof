@@ -2,6 +2,16 @@
 
 Find missing logical cases in your Ruby tests—even when line and branch coverage are complete.
 
+**Would your tests catch a refund on a disputed payment?** Three tests
+exercise every line and both refund outcomes. All three still pass if
+you remove `!disputed`. A fourth test catches the difference.
+
+![Branchproof finds the missing dispute case, replays a new assertion against the previous rule and verifies one closed gap.](docs/demos/refund.gif)
+
+[Replay the refund demo](docs/demos/README.md) with the development branch.
+
+## How Branchproof finds a missing case
+
 Consider an access check:
 
 ```ruby
@@ -212,15 +222,20 @@ See the [workflow guide](docs/usage.md#review-a-change) for scope and exit codes
 
 ### Find the test that catches a change
 
-On the development branch, start with a tracked edit and a recent snapshot.
-For example, if the minimum age changed from `age > 18` to `age >= 18`,
-look for a test at exactly 18.
+In the refund demo, the working tree adds `!disputed` to the rule in
+`HEAD`. The customer paid, then disputed the charge before receiving a
+refund. Run these commands in the [demo project](docs/demos/README.md#try-it-without-recording)
+with the development CLI.
 
 ```sh
-bundle exec branchproof review --base origin/main app/models/policy.rb
-bundle exec branchproof impact app/models/policy.rb:42 --snapshot before.json
-# After adding a test, replay it only if you trust both revisions.
-bundle exec branchproof regression --base origin/main --test test/models/policy_test.rb
+bundle exec branchproof review
+bundle exec branchproof check --save before.json
+bundle exec branchproof impact lib/payment.rb:5 --snapshot before.json
+# Add the dispute test. Replay only if you trust both revisions.
+cp dispute.rb test/dispute_test.rb
+bundle exec branchproof regression --base HEAD --test test/dispute_test.rb
+bundle exec branchproof check --save after.json
+bundle exec branchproof verify before.json after.json
 ```
 
 [Review](docs/review.md) compares Ruby expressions. [Impact](docs/impact.md)
